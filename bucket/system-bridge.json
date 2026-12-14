@@ -28,7 +28,8 @@
         "Start-Sleep -Seconds 2"
     ],
     "post_install": [
-        "Start-Process -FilePath \"$dir\\system-bridge.exe\" -ArgumentList 'backend' -WorkingDirectory $dir"
+        "# Launch through Explorer so the windowed app doesn't attach to (and die with) this console",
+        "Start-Process -FilePath explorer.exe -ArgumentList \"`\"$(shortcut_folder $global)\\System Bridge.lnk`\"\""
     ],
     "checkver": {
         "github": "https://github.com/timmo001/system-bridge"
