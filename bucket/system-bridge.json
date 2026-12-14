@@ -1,0 +1,43 @@
+{
+    "version": "5.33.0",
+    "description": "A bridge for your systems (Home Assistant integration)",
+    "homepage": "https://system-bridge.timmo.dev",
+    "license": "Apache-2.0",
+    "notes": [
+        "Requires the .NET 8 Desktop Runtime (now-playing) and the VC++ 2015+ x64 redistributable.",
+        "Settings and token: %LOCALAPPDATA%\\system-bridge\\v5\\ (not touched by updates).",
+        "Autostart: enable it from the System Bridge settings while running from the Start Menu shortcut,",
+        "so the Startup shortcut points to ...\\apps\\system-bridge\\current\\system-bridge.exe."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/timmo001/system-bridge/releases/download/5.33.0/system-bridge-5.33.0-windows-x86_64.zip",
+            "hash": "bebc7cfe4949e7fcc10644e69cc921a3b9bb730bc76ffb271f4a1d7e03a18887"
+        }
+    },
+    "bin": "system-bridge.exe",
+    "shortcuts": [
+        [
+            "system-bridge.exe",
+            "System Bridge",
+            "backend"
+        ]
+    ],
+    "pre_uninstall": [
+        "Get-Process | Where-Object { $_.Path -like \"$dir\\*\" } | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "Start-Sleep -Seconds 2"
+    ],
+    "post_install": [
+        "Start-Process -FilePath \"$dir\\system-bridge.exe\" -ArgumentList 'backend' -WorkingDirectory $dir"
+    ],
+    "checkver": {
+        "github": "https://github.com/timmo001/system-bridge"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/timmo001/system-bridge/releases/download/$version/system-bridge-$version-windows-x86_64.zip"
+            }
+        }
+    }
+}
